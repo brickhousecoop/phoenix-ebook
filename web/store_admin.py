@@ -298,8 +298,7 @@ def add_blog(conn: psycopg.Connection, blog: Blog, key: str, master_key: str) ->
     parts = urlsplit(blog.url)
     if parts.scheme != "https" or not parts.hostname:
         raise StoreAdminError(f"{blog.url!r} isn't an https address like https://name.ghost.io. Nothing was changed.")
-    if not blog.hosts or any("/" in host or not host for host in blog.hosts):
-        raise StoreAdminError("Give the blog's hosts as plain names, like www.example.com. Nothing was changed.")
+    _check_hosts(blog.hosts)
     if not key.strip():
         raise StoreAdminError(f"{blog.name} needs a key. Nothing was changed.")
     blog = _with_short_name(blog)
@@ -315,6 +314,11 @@ def add_blog(conn: psycopg.Connection, blog: Blog, key: str, master_key: str) ->
                     VALUES (%s, %s, %s, %s, %s, %s, %s)""",
                  (blog.name, blog.platform, blog.url, list(blog.hosts), blog.short_name, sealed.ciphertext,
                   sealed.master_id))
+
+
+def _check_hosts(hosts: tuple[str, ...]) -> None:
+    if not hosts or any("/" in host or not host for host in hosts):
+        raise StoreAdminError("Give the blog's hosts as plain names, like www.example.com. Nothing was changed.")
 
 
 def _check_short_name(conn: psycopg.Connection, short_name: str, except_blog: str | None = None) -> None:
@@ -334,6 +338,20 @@ def set_short_name(conn: psycopg.Connection, blog: str, short_name: str) -> tupl
     _check_short_name(conn, short_name, except_blog=name)
     changed = conn.execute("UPDATE blogs SET short_name = %s WHERE name = %s AND short_name IS DISTINCT FROM %s",
                            (short_name, name, short_name)).rowcount
+    return name, bool(changed)
+
+
+def set_hosts(conn: psycopg.Connection, blog: str, hosts: tuple[str, ...]) -> tuple[str, bool]:
+    """Replace the hosts a blog's post addresses use (public one first). Returns its name and whether anything
+    changed. The blog's key stays as it is: it is tied to the platform and API address, not to the hosts."""
+    name = find_blog(conn, blog)
+    hosts = tuple(h.strip().lower() for h in hosts)
+    _check_hosts(hosts)
+    for other, taken in conn.execute("SELECT name, hosts FROM blogs WHERE name <> %s", (name,)).fetchall():
+        if shared := set(taken) & set(hosts):
+            raise StoreAdminError(f"{', '.join(sorted(shared))} already belongs to {other}. Nothing was changed.")
+    changed = conn.execute("UPDATE blogs SET hosts = %s WHERE name = %s AND hosts IS DISTINCT FROM %s",
+                           (list(hosts), name, list(hosts))).rowcount
     return name, bool(changed)
 
 

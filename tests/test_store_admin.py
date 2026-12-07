@@ -573,6 +573,29 @@ def test_changing_a_short_name(loaded, tmp_path, monkeypatch, capsys):
     assert code == 1 and "No blog called 'ablog'" in capsys.readouterr().err
 
 
+def test_changing_a_blogs_hosts_keeps_its_key_and_access(loaded, tmp_path, monkeypatch, capsys):
+    url, data, _ = loaded
+    _, code = _run(monkeypatch, url, tmp_path, "blog", "hosts", "ablog", "New.example.com, www.new.example.com,ablog.ghost.io")
+    assert code == 0 and "A Blog now takes addresses on new.example.com, www.new.example.com, ablog.ghost.io" in \
+        capsys.readouterr().out
+    after = _tables(url)
+    changed = [b for b, _ in after.blogs if b.name == "A Blog"][0]
+    assert changed.hosts == ("new.example.com", "www.new.example.com", "ablog.ghost.io")
+    assert after.access == data.access
+    assert [k for _, k in after.blogs] == [k for _, k in data.blogs]  # the stored keys are untouched
+    _, code = _run(monkeypatch, url, tmp_path, "blog", "hosts", "ablog", "new.example.com,www.new.example.com,ablog.ghost.io")
+    assert code == 0 and "already had those hosts" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("hosts, says", [("bblog.com", "bblog.com already belongs to B Blog"),
+                                         ("https://x.com/", "plain names"), ("", "plain names")])
+def test_bad_hosts_are_refused(loaded, tmp_path, monkeypatch, capsys, hosts, says):
+    url, data, _ = loaded
+    _, code = _run(monkeypatch, url, tmp_path, "blog", "hosts", "ablog", hosts)
+    assert code == 1 and says in capsys.readouterr().err
+    assert _tables(url) == data
+
+
 def test_blog_list_shows_short_names_hosts_and_whether_a_key_is_stored(loaded, tmp_path, monkeypatch, capsys):
     url, _, _ = loaded
     _, code = _run(monkeypatch, url, tmp_path, "blog", "list")

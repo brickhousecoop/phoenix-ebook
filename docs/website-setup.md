@@ -121,6 +121,7 @@ Every change takes effect on the next page, with no redeploy, and is exported st
     --hosts defector.com,www.defector.com --short-name defector       # the "key" is the private feed address
 .venv/bin/python scripts/store_admin.py blog list                            # short names, hosts, keys stored
 .venv/bin/python scripts/store_admin.py blog short-name hellworld hell       # change what the commands call it
+.venv/bin/python scripts/store_admin.py blog hosts hellworld www.welcometohellworld.com,hellworld.ghost.io   # replace its hosts (public one first); the key stays
 .venv/bin/python scripts/store_admin.py new-login-passwords                  # if the read-only ones are lost
 ```
 

@@ -183,6 +183,12 @@ def _blog(args: argparse.Namespace) -> int:
                     f"build from it until you grant it: grant EMAIL {blog.short_name}"), True
     elif args.action == "list":
         return _blogs(args)
+    elif args.action == "hosts":
+        def change(conn):
+            name, changed = store_admin.set_hosts(conn, args.blog, tuple(args.hosts.split(",")))
+            return (f"{name} now takes addresses on {', '.join(h.strip().lower() for h in args.hosts.split(','))}."
+                    if changed else f"{name} already had those hosts."), changed
+        return _change(change)
     elif args.action == "short-name":
         def change(conn):
             name, changed = store_admin.set_short_name(conn, args.blog, args.short_name)
@@ -252,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     user_actions.add_parser("list", help="the same as users")
     user.set_defaults(run=_user)
 
-    blog = commands.add_parser("blog", help="add or list blogs, replace a key, or change a short name")
+    blog = commands.add_parser("blog", help="add or list blogs, replace a key, or change a short name or hosts")
     blog_actions = blog.add_subparsers(dest="action", required=True)
     add = blog_actions.add_parser("add", help="add a blog; asks for its key")
     add.add_argument("name", help='what the website calls it, like "Welcome to Hell World"')
@@ -265,6 +271,9 @@ def main(argv: list[str] | None = None) -> int:
     short = blog_actions.add_parser("short-name", help="change what these commands call a blog")
     short.add_argument("blog", help="its current short name, its name or one of its hosts")
     short.add_argument("short_name", help="lowercase letters, digits and hyphens")
+    hosts = blog_actions.add_parser("hosts", help="replace the hosts a blog's post addresses use")
+    hosts.add_argument("blog", help="its short name (like hellworld), its name or one of its hosts")
+    hosts.add_argument("hosts", help="all of them, public one first, comma-separated (replaces the old list)")
     blog_actions.add_parser("list", help="every blog, with its short name and hosts")
     set_key = blog_actions.add_parser("set-key", help="replace a blog's key; asks for it")
     set_key.add_argument("blog", help="its short name (like hellworld), its name or one of its hosts")
