@@ -28,6 +28,10 @@ We need the **Admin API key** and the **API address** of one custom integration 
    - the **API URL**: usually the Ghost address, like `https://their-site.ghost.io`. Ghost says a site's admin domain "can be different to your main domain", so copy it as shown rather than using the address readers know.
 4. Send us the Admin API key privately and the API URL however you like (it isn't secret).
 
+![A Ghost custom integration's settings: Title, Description, then the Content API key, the Admin API key and the API URL. The three values are covered with black boxes here; Ghost shows them in full.](images/ghost-integration.png)
+
+The Admin API key is the second box; the API URL is the third. Don't send the Content API key.
+
 Ghost's own guide to custom integrations and the Admin API is at <https://docs.ghost.org/admin-api>. It describes the two keys and says "Your admin domain can be different to your main domain".
 
 **What the key can do.** In our use, an Admin API key reads paid and members-only posts and drafts, which the public Content API key can't, and Ghost's Admin API lets it change posts too. We only ever read, and we only fetch posts someone asks for by address, but the key isn't limited to that, so treat it as a password.
