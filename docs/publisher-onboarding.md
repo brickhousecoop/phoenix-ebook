@@ -21,18 +21,18 @@ The secret is a password-like string. Share it privately (a password manager's s
 
 We need the **Admin API key** and the **API address** of one custom integration in their Ghost site.
 
-1. Someone with the **Administrator** or **Owner** role signs in to Ghost Admin (`https://their-site/ghost`).
-2. Open **Settings → Integrations** (in some versions under **Advanced**) and choose **Add custom integration**. Name it something recognisable, like `Phoenix ebooks`.
+1. Someone who can manage the site's integrations (usually the **Owner** or an **Administrator**) signs in to Ghost Admin (`https://their-site/ghost`).
+2. Open the **Integrations** screen in Ghost's settings (searching settings for "integrations" jumps straight to it) and choose **Add custom integration**. Name it something recognisable, like `Phoenix ebooks`.
 3. The integration's page shows two keys and an API URL. We need:
-   - the **Admin API key**: two parts joined by a colon, `id:secret`. It is **not** the Content API key, which has no colon and can't read what we need;
-   - the **API URL**: usually the Ghost address, like `https://their-site.ghost.io`, but it may differ from the address readers use if the site has a custom domain. Copy it as shown.
+   - the **Admin API key**: an id and a secret joined by a colon, `id:secret`. It is **not** the Content API key, which is a separate key on the same screen, has no colon and only reaches public content;
+   - the **API URL**: usually the Ghost address, like `https://their-site.ghost.io`. Ghost says a site's admin domain "can be different to your main domain", so copy it as shown rather than using the address readers know.
 4. Send us the Admin API key privately and the API URL however you like (it isn't secret).
 
-Ghost's own guide to custom integrations and the Admin API is at <https://docs.ghost.org/admin-api>.
+Ghost's own guide to custom integrations and the Admin API is at <https://docs.ghost.org/admin-api>. It describes the two keys and says "Your admin domain can be different to your main domain".
 
-**What the key can do.** An Admin API key can read everything in the site, including paid and members-only posts, scheduled posts and drafts, and it can also change them. We only ever read, and we only fetch posts someone asks for by address, but the key itself isn't limited, so treat it as a password.
+**What the key can do.** In our use, an Admin API key reads paid and members-only posts and drafts, which the public Content API key can't, and Ghost's Admin API lets it change posts too. We only ever read, and we only fetch posts someone asks for by address, but the key isn't limited to that, so treat it as a password.
 
-**Taking it back.** Delete the integration in Ghost Admin, or regenerate its key, and our access stops at once; the next build says the key was rejected. Send us the new key to carry on.
+**Taking it back.** Ghost says "You can regenerate the Admin API key any time, but any scripts or applications using it will need to be updated." Regenerating the key, or deleting the integration, stops our access: the next build says the key was rejected. Send us the new key to carry on.
 
 ## WordPress
 
