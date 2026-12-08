@@ -1,6 +1,6 @@
 # Adding a publisher to the website
 
-For whomever runs the site. When a new Ghost or WordPress publisher has sent what [What we need from a new publisher](publisher-onboarding.md) asks for (that page is the one to share with them), this is what you do with it.
+For whoever runs the site. When a new Ghost or WordPress publisher has sent what [What we need from a new publisher](publisher-onboarding.md) asks for (that page is the one to share with them), this is what you do with it.
 
 1. **Add the blog** on your own computer, where the master key and database connection are (the key is asked for at a prompt, never on the command line). For Ghost:
    ```bash
