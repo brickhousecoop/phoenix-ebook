@@ -15,7 +15,7 @@ Nothing here changes the publisher's website or readers' experience. We only rea
 | Which photos can't go in an ebook | See [What a book leaves out](#what-a-book-leaves-out). |
 | The secret (below) | How we read their posts. |
 
-The secret is a password-like string. Share it privately (a password manager's share, or another private way we agree on), not in email or chat if you can avoid it. We store it encrypted and never show it again, not even to the people who build books.
+The secret is a password-like string. Please don't send it by email or chat; we'll tell you how to send it to us. We store it encrypted and never show it again, not even to the people who build books.
 
 ## Ghost
 
@@ -26,7 +26,7 @@ We need the **Admin API key** and the **API address** of one custom integration 
 3. The integration's page shows two keys and an API URL. We need:
    - the **Admin API key**: an id and a secret joined by a colon, `id:secret`. It is **not** the Content API key, which is a separate key on the same screen, has no colon and only reaches public content;
    - the **API URL**: usually the Ghost address, like `https://their-site.ghost.io`. Ghost says a site's admin domain "can be different to your main domain", so copy it as shown rather than using the address readers know.
-4. Send us the Admin API key privately and the API URL however you like (it isn't secret).
+4. Keep the Admin API key to yourself for now: don't email it. We'll tell you how to send it to us. The API URL isn't secret, so you can send that however you like.
 
 ![A Ghost custom integration's settings: Title, Description, then the Content API key, the Admin API key and the API URL. The three values are covered with black boxes here; Ghost shows them in full.](images/ghost-integration.png)
 
