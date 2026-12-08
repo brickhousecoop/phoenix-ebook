@@ -43,7 +43,7 @@ Ghost's own guide to custom integrations and the Admin API is at <https://docs.g
 We don't use a WordPress login. We need a **private full-text feed**: an RSS feed that carries each post's whole text, including paid posts, at an address only we know. Defector's, from their platform, looks like `https://defector.com/feed/<long id>?key=<key>`.
 
 We need:
-- **The whole feed address.** It is the secret: both the id in the path and the `key` are part of it. If your feed puts its token somewhere else, give us the address as it works for you.
+- **The whole feed address.** It is the secret: both the id in the path and the `key` are part of it. If your feed puts its token somewhere else, we need the address as it works for you. Don't email it: we'll tell you how to send it to us.
 - **The public site address** (like `https://example.com`). The feed must be on the same site.
 - **The site's time zone** (like `America/New_York`). Feeds give dates in UTC, and books show dates as readers saw them.
 
