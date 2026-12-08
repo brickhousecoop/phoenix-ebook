@@ -108,7 +108,7 @@ A blog can be named by its short name (`hellworld`, `flaminghydra`), its name or
 
 ### Users, blogs and keys
 
-What a new publisher has to send you first is in [Setting up a new publisher](publisher-onboarding.md).
+Adding a new publisher, start with [Adding a publisher to the website](adding-a-publisher.md); what they have to send you is in [What we need from a new publisher](publisher-onboarding.md).
 
 Every change takes effect on the next page, with no redeploy, and is exported straight away to `~/.phoenix_store_backups/`. Each command runs in one transaction: all of it happens, or none.
 

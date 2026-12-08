@@ -1,6 +1,6 @@
-# Setting up a new publisher
+# What we need from a new publisher
 
-What a publisher gives us so their readers' favourite posts can be made into ebooks on the website, and what we do with it. Send the first two sections to the publisher; the last is for whoever runs the site.
+What a publisher gives us so their readers' favourite posts can be made into ebooks on the website.
 
 Nothing here changes the publisher's website or readers' experience. We only read posts, and only the ones someone asks for by address.
 
@@ -67,22 +67,3 @@ The publisher decides what's removed from their books; we don't make editorial c
 - **Photos whose rights don't cover ebooks** (for example a photo agency's pictures), and how to recognise them: a credit, a caption phrase or a file name. Those are left out and reported.
 
 If you'd like, we can read through your published posts first and suggest the list for you to confirm. Without a list, the first books show what's left, and we fix it together.
-
-## For whoever runs the site
-
-When the publisher has sent everything:
-
-1. **Add the blog** on your own computer, where the master key and database connection are (the key is asked for at a prompt, never on the command line). For Ghost:
-   ```bash
-   .venv/bin/python scripts/store_admin.py blog add "Their Name" \
-       --url https://their-site.ghost.io \
-       --hosts their-domain.com,www.their-domain.com,their-site.ghost.io \
-       --short-name theirname
-   ```
-   For WordPress add `--platform wordpress-feed`, use the public site as `--url` and give the feed address at the key prompt. If the hosts need changing later: `blog hosts theirname host1,host2`.
-2. **Add their people and give them the blog:** `user add person@example.org`, then `grant person@example.org theirname`. Send each generated password privately. A new user has no blogs until granted.
-3. **Check:** `blog list` and `users`, then build a small book (5–10 posts) from the blog, yourself first.
-4. **Cleanup file:** if the first book shows lines the publisher wants gone, add `phoenix_ebook/sites/<name>.toml` (what it can hold is in `_defaults.toml` and `hellworld.toml`; a WordPress blog also needs its `timezone`, see `defector.toml`). It needs a deploy.
-5. **Try a big book** (100 posts) before they do: the website's build limit is 800 seconds, and image-heavy blogs take longest. Hell World's 100 posts took under 7 minutes and 147 MB.
-
-The full list of commands is in [Users, blogs and keys](website-setup.md#users-blogs-and-keys). How a WordPress feed is read is in [ADR 0005](adr/0005-wordpress-posts-from-private-full-text-feed.md).
